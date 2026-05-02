@@ -1,0 +1,52 @@
+# Hermes-ThreatMatrix 配置示例
+# 复制为 config.yml 并填入你的配置
+
+# LLM 配置
+llm:
+  provider: "mimo"  # mimo | openai | custom
+  api_key: "${MIMO_API_KEY}"
+  model: "MiMo-V2.5"
+  max_tokens: 32768
+  temperature: 0.3
+
+# Agent 配置
+agents:
+  # 情报嗅探 Agent
+  sniffer:
+    enabled: true
+    interval: 300  # 秒
+    sources:
+      - "github_commits"
+      - "cve_feeds"
+      - "osint Forums"
+
+  # 逻辑研判 Agent
+  analyst:
+    enabled: true
+    max_context_length: 128000
+    auto_classify: true
+
+  # 告警推送 Agent
+  alerter:
+    enabled: true
+    channels:
+      - type: "telegram"
+        bot_token: "${TELEGRAM_BOT_TOKEN}"
+        chat_id: "${TELEGRAM_CHAT_ID}"
+      - type: "webhook"
+        url: "${WEBHOOK_URL}"
+
+# 数据库配置
+database:
+  type: "sqlite"  # sqlite | postgresql
+  path: "./data/threats.db"
+
+# 向量数据库（用于 CVE 上下文检索）
+vectordb:
+  type: "chromadb"  # chromadb | qdrant
+  path: "./data/vectordb"
+
+# 日志配置
+logging:
+  level: "INFO"
+  file: "./logs/threatmatrix.log"
